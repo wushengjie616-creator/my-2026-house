@@ -5,20 +5,19 @@ import type { Group, Mesh, MeshStandardMaterial } from 'three'
 import { useFrame } from '@react-three/fiber'
 import { Html, useCursor } from '@react-three/drei'
 import { useInteraction } from './interactionContext'
-import { getHouseContent } from '../data/houseContent2026'
+import { houseObjects, type HouseObjectId } from './houseObjects'
+import { getHouseContent } from '../content/houseContent2026'
 
 const HOVER_EMISSIVE = new THREE.Color('#6a4a26')
 const HOVER_EMISSIVE_INTENSITY = 0.45
 const HOVER_SCALE = 1.04
 const SCALE_SPEED = 8
 
-interface InteractiveObjectProps {
-  /** 对应 houseContent2026 里的内容 id。 */
-  id: string
-  /** hover 时浮在上方的小标签文字。 */
-  label: string
-  /** 可选：自定义点击行为。不传时默认弹出该 id 的信息卡。 */
-  onInteract?: () => void
+type ObjectAction =
+  | { id: HouseObjectId; label?: never; onInteract?: never }
+  | { id: string; label: string; onInteract: () => void }
+
+type InteractiveObjectProps = ObjectAction & {
   position?: [number, number, number]
   children?: ReactNode
 }
@@ -27,8 +26,8 @@ interface InteractiveObjectProps {
  * 把任意一组几何体包装成「可交互对象」。
  * 统一提供：hover 光标变化 + 材质轻微发光 + 轻微放大 + 悬浮标签 + 点击回调。
  *
- * 家具组件不需要自己写任何交互逻辑，只要：
- *   <InteractiveObject id="computer" label="Computer">…几何体…</InteractiveObject>
+ * 内容入口使用稳定 ID，例如 <InteractiveObject id="computer">…</InteractiveObject>。
+ * 落地灯等场景内开关可直接传入 label 和 onInteract。
  */
 export function InteractiveObject({
   id,
@@ -40,12 +39,12 @@ export function InteractiveObject({
   const groupRef = useRef<Group>(null)
   const [hovered, setHovered] = useState(false)
   const [labelY, setLabelY] = useState(1.5)
-  const { select } = useInteraction()
+  const { canExplore, select, openPanel } = useInteraction()
   const originals = useRef(
     new Map<MeshStandardMaterial, { emissive: THREE.Color; intensity: number }>(),
   )
 
-  useCursor(hovered)
+  useCursor(canExplore && hovered)
 
   const setTint = (on: boolean) => {
     const group = groupRef.current
@@ -90,6 +89,7 @@ export function InteractiveObject({
       ref={groupRef}
       position={position}
       onPointerOver={(event) => {
+        if (!canExplore) return
         event.stopPropagation()
         setHovered(true)
         setTint(true)
@@ -104,20 +104,26 @@ export function InteractiveObject({
         setTint(false)
       }}
       onClick={(event) => {
+        if (!canExplore || event.delta > 4) return
         event.stopPropagation()
-        if (onInteract) onInteract()
+        if (onInteract) {
+          onInteract()
+          return
+        }
+        const object = houseObjects[id]
+        if ('panel' in object) openPanel(object.panel)
         else select(getHouseContent(id))
       }}
     >
       {children}
-      {hovered && (
+      {canExplore && hovered && (
         <Html
           position={[0, labelY, 0]}
           center
           zIndexRange={[30, 0]}
           style={{ pointerEvents: 'none' }}
         >
-          <span className="interact-tooltip__label">{label}</span>
+          <span className="interact-tooltip__label">{onInteract ? label : houseObjects[id].label}</span>
         </Html>
       )}
     </group>

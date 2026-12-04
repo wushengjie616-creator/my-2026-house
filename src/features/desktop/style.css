@@ -1,0 +1,137 @@
+/* ---------- My 2026 Desktop panel ---------- */
+.desktop__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(20, 14, 30, 0.4);
+  backdrop-filter: blur(3px);
+}
+
+.desktop {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: min(90vh, 760px);
+  overflow-y: auto;
+  padding: 30px 32px 32px;
+  background: #f6f0e4;
+  color: #4a3b2f;
+  border-radius: 22px;
+  border: 1px solid #eadfc8;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+  animation: pop 0.22s ease;
+}
+
+.desktop__close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #efe6d4;
+  color: #8a7460;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.desktop__close:hover {
+  background: #e6d9bf;
+}
+
+.desktop__heading {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #3f4f60;
+}
+
+.desktop__sub {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: #8a8478;
+}
+
+.desktop__entries {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.desktop__entry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 16px 18px;
+  text-align: left;
+  background: #fbf7ef;
+  border: 1px solid #eadfc8;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.desktop__entry:hover {
+  border-color: #9fb2c4;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+
+.desktop__entry-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #3f4f60;
+}
+
+.desktop__entry-question {
+  font-size: 14px;
+  font-weight: 600;
+  color: #8fae8a;
+}
+
+.desktop__entry-sub {
+  font-size: 12.5px;
+  color: #8a8478;
+}
+
+/* 2026.log 权重较低 */
+.desktop__entry--minor {
+  padding: 12px 18px;
+  background: #f3ecdd;
+  border-color: #e6d9bf;
+}
+
+.desktop__entry--minor .desktop__entry-title {
+  font-size: 14px;
+  color: #6b5646;
+}
+
+.desktop__entry--minor .desktop__entry-sub {
+  font-size: 12px;
+}
+
+/* 2026.log 视图 */
+.desktop__log {
+  padding-top: 2px;
+}
+
+.desktop__log-title {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #3f4f60;
+}
+
+.desktop__log-line {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #6b5646;
+}

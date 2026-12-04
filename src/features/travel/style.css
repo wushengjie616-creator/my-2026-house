@@ -1,0 +1,155 @@
+/* ---------- Travel album panel ---------- */
+.travel__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(20, 14, 30, 0.4);
+  backdrop-filter: blur(3px);
+}
+
+.travel {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: min(84vh, 660px);
+  overflow-y: auto;
+  padding: 30px 32px 32px;
+  background: #fbf4e6;
+  color: #4a3b2f;
+  border-radius: 22px;
+  border: 1px solid #efe0c8;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+  animation: pop 0.22s ease;
+}
+
+.travel__close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #f0e2cd;
+  color: #8a7460;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.travel__close:hover {
+  background: #e6d3b8;
+}
+
+.travel__heading {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #5b3f2a;
+}
+
+.travel__sub {
+  margin: 0 0 22px;
+  font-size: 13px;
+  color: #a98f74;
+}
+
+.travel__tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.travel__tab {
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #8a7460;
+  background: #f0e2cd;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.travel__tab:hover {
+  background: #e6d3b8;
+}
+
+.travel__tab--active {
+  color: #fbf6ec;
+  background: #9a6f4a;
+}
+
+.travel__page {
+  padding: 20px 22px;
+  background: #fffaf0;
+  border-radius: 16px;
+  border: 1px dashed #e0cdb0;
+}
+
+.travel__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.travel__month {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #a1765a;
+}
+
+.travel__location {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5b3f2a;
+  background: #f0e6d2;
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.travel__title {
+  margin: 0 0 14px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #5b3f2a;
+}
+
+.travel__photo {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.travel__summary {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #6b5646;
+}
+
+.travel__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.travel__highlight {
+  font-size: 13px;
+  color: #5f7f5c;
+  background: #e8efe2;
+  padding: 5px 13px;
+  border-radius: 999px;
+}

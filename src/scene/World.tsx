@@ -1,19 +1,32 @@
-import { Environment } from './Environment'
+import { useState } from 'react'
+import { Exterior } from '../models/exterior/Exterior'
 import { Lighting } from './Lighting'
 import { CameraRig } from './Camera'
-import { House } from '../rooms/House'
+import { House } from '../models/house/House'
+import { useRoofCutaway } from './useRoofCutaway'
 
-/**
- * 整个 3D 世界的根组件：把环境、灯光、小屋和镜头组合在一起。
- * SceneCanvas 只负责挂载 Canvas，真正的场景内容都在这里。
- */
-export function World() {
+export interface WorldProps {
+  attic: boolean
+  onAtticEnd: (upstairs: boolean) => void
+  onStairClick?: () => void
+  inside: boolean
+  overview: boolean
+  blocked: boolean
+  onDoorClick: () => void
+  onTravelEnd: (inside: boolean) => void
+}
+
+export function World({ inside, overview, blocked, onDoorClick, onTravelEnd, attic, onAtticEnd, onStairClick }: WorldProps) {
+  const [doorOpen, setDoorOpen] = useState(false)
+  const updateCutaway = useRoofCutaway()
+
   return (
     <>
-      <Environment />
+      <Exterior />
       <Lighting />
-      <House />
-      <CameraRig />
+      <House doorOpen={doorOpen} onDoorClick={onDoorClick} atticLit={inside && !overview} onStairClick={onStairClick} />
+      <CameraRig attic={attic} onAtticEnd={onAtticEnd} inside={inside} overview={overview} blocked={blocked} onOverviewBlend={updateCutaway}
+        onDoorChange={setDoorOpen} onTravelEnd={onTravelEnd} />
     </>
   )
 }

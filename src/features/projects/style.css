@@ -1,0 +1,356 @@
+/* ---------- 2026 Projects panel ---------- */
+.proj__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(20, 14, 30, 0.4);
+  backdrop-filter: blur(3px);
+}
+
+.proj {
+  position: relative;
+  width: min(720px, 100%);
+  max-height: min(90vh, 840px);
+  overflow-y: auto;
+  padding: 28px 30px 30px;
+  background: #f6f0e4;
+  color: #4a3b2f;
+  border-radius: 22px;
+  border: 1px solid #eadfc8;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+  animation: pop 0.22s ease;
+}
+
+.proj__close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #efe6d4;
+  color: #8a7460;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.proj__close:hover {
+  background: #e6d9bf;
+}
+
+.proj__heading {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #3f4f60;
+}
+
+.proj__sub {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #8a8478;
+}
+
+/* 成长轨迹（轻量、横向） */
+.proj__trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: #efe6d4;
+  border-radius: 12px;
+}
+
+.proj__trail-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.proj__trail-node {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.proj__trail-en {
+  font-size: 11px;
+  font-weight: 700;
+  color: #46586a;
+}
+
+.proj__trail-zh {
+  font-size: 10.5px;
+  color: #8a8478;
+}
+
+.proj__trail-arrow {
+  color: #b49b7a;
+  font-size: 13px;
+}
+
+/* 项目导航 */
+.proj__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.proj__nav-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #efe6d4;
+  border: 1px solid #e6d9bf;
+  color: #6b5646;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.proj__nav-item:hover {
+  background: #e8dcc2;
+}
+
+.proj__nav-num {
+  font-size: 11px;
+  color: #a08a6c;
+  letter-spacing: 0.3px;
+}
+
+.proj__nav-item--active {
+  background: #46586a;
+  border-color: #46586a;
+  color: #fbf7ef;
+}
+
+.proj__nav-item--active .proj__nav-num {
+  color: #c6d4e0;
+}
+
+/* 项目详情 */
+.proj__detail {
+  padding: 18px;
+  background: #fbf7ef;
+  border: 1px solid #eadfc8;
+  border-left: 4px solid #d8cbb2;
+  border-radius: 14px;
+}
+
+/* 每个项目非常轻微的类别色 */
+.proj__detail--0 {
+  border-left-color: #c9a26b;
+}
+
+.proj__detail--1 {
+  border-left-color: #9fb2c4;
+}
+
+.proj__detail--2 {
+  border-left-color: #8fae8a;
+}
+
+.proj__detail--3 {
+  border-left-color: #a89bb8;
+}
+
+.proj__detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.proj__detail-name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #3f4f60;
+}
+
+.proj__detail-name-zh {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #8a8478;
+}
+
+/* 状态徽章 */
+.proj__status {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.proj__status--open-source {
+  color: #5f7f5c;
+  background: #e8efe2;
+}
+
+.proj__status--private {
+  color: #8a6a3a;
+  background: #f3e3c2;
+}
+
+.proj__status--in-development {
+  color: #6f6490;
+  background: #ece7f0;
+}
+
+.proj__category {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #8a7460;
+  background: #efe6d4;
+}
+
+.proj__detail--0 .proj__category {
+  color: #8a6a3a;
+  background: #f3e3c2;
+}
+
+.proj__detail--1 .proj__category {
+  color: #5f7a92;
+  background: #e8eef2;
+}
+
+.proj__detail--2 .proj__category {
+  color: #5f7f5c;
+  background: #e8efe2;
+}
+
+.proj__detail--3 .proj__category {
+  color: #6f6490;
+  background: #ece7f0;
+}
+
+.proj__tagline {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #4a5b6b;
+}
+
+.proj__description {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #6b5646;
+}
+
+.proj__architecture {
+  margin-bottom: 6px;
+}
+
+.proj__section {
+  margin-top: 14px;
+}
+
+.proj__section-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #3f4f60;
+}
+
+.proj__section-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #6b5646;
+}
+
+.proj__flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 12px;
+  background: #efe6d4;
+  border-radius: 12px;
+}
+
+.proj__flow-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.proj__flow-node {
+  padding: 6px 12px;
+  background: #e8edf2;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #46586a;
+  white-space: nowrap;
+}
+
+.proj__flow-arrow {
+  color: #b49b7a;
+  font-size: 13px;
+}
+
+.proj__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.proj__tech-item {
+  font-size: 12px;
+  color: #8a7460;
+  background: #f0e6d2;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.proj__github {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 9px 16px;
+  background: #46586a;
+  color: #fbf7ef;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.proj__github:hover {
+  background: #3a4a59;
+}
+
+@media (max-width: 600px) {
+  .desktop,
+  .proj {
+    max-height: 92vh;
+    padding: 24px 20px 24px;
+  }
+}

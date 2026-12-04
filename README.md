@@ -1,8 +1,51 @@
 # My 2026 House 🏡
 
-把我的 2026 年做成一间温馨、可爱、可以探索的 3D 玩偶屋。访客可以从斜上方俯视整间小屋，点击衣柜、电脑、电视、书架等物品，慢慢了解这一年的故事。
+一栋坐落在深蓝雪夜里的木屋，收录 2026 年的旅行、学业、实习和日常。首层与三角屋顶的阁楼共用一个实体外壳，门前左侧是一棵披雪的小圣诞树，右侧是雪人，雪堆顺着墙脚和树根起伏。
 
-整个项目限定只展示 **2026 年** 发生的事情。场景固定在一个温暖的傍晚：暖黄灯光、木质地板、米色奶油色家具、窗外是蓝紫色的傍晚天空。
+## 用 Codex 启动小屋
+
+把项目下载到电脑，在 Codex 中打开包含本 README 的项目文件夹，然后发一句话：
+
+> 启动现在的小屋网页
+
+Codex 会从当前工作目录启动小屋，首次运行时安装项目依赖，并发回可点击的网页地址。如果当前环境限制本地端口，Codex 会用当前源码生成离线网页，点它发回的文件即可打开。
+
+首次运行需要 Node.js 和 npm，本项目已用 Node.js 24 验证。网页直接加载随项目提供的 3D 模型，Blender 只在编辑模型时用到。喜欢自己开终端的协作者可以看[手动启动](#手动启动)。
+
+点击门扇或「走进小屋」，镜头穿过门洞进入客厅，再升到五个房间上方。俯视时屋顶和阁楼在渲染层剖开，点家具即可打开年度内容。「室内漫游」回到人眼高度，支持拖动环顾、点地板或用 WASD / 方向键行走；「俯视全屋」可随时回看布局。「回到雪地」沿同一扇门离开。点俯视图右下角的木楼梯或「上阁楼」，镜头会经过厨房、沿两跑楼梯转上阁楼。上层支持拖动环顾和行走，点「沿楼梯回一楼」可返回厨房。
+
+屋面风积雪的 [Blender 原稿](art/blender/Exterior/RoofSnow.blend) 与 [网页模型](src/models/house/assets/roof-snow.glb) 使用同一屋脊、坡度和檐口位置。木结构和窗台仍由建筑组件装配。
+
+房间尺寸、门洞、家具比例及可派发的提示词见 [室内建模交接](docs/room-modeling.md)。
+
+## 从这里接手
+
+这是一个纯前端项目，由 Three.js 渲染整栋小屋。现有家具原型使用程序化几何体，新做和重做的室内家具统一在 Blender 中制作，每间房各自导出 GLB 并接到原房间位置。年度内容随前端一起构建。首层 5 个房间共有 9 个可互动的室内物件。
+
+| 房间与位置 | 物件与当前交互 | 对应内容文件（位于 `src/content/`） |
+|---|---|---|
+| 书房 · 中后 | 电脑打开个人桌面，可看 4 个项目、5 个工程能力模块。`2026.log` 只有两句简记，收在独立的日志文件。 | `projects2026.ts`、`engineering2026.ts`、`desktopLog2026.ts` |
+| 书房 · 中后 | 学业手账有 5 章，工作证展示 3 段实习，书架弹出占位卡。 | `academic2026.ts`、`internships2026.ts`、`houseContent2026.ts` |
+| 客厅 · 中前 | 茶几上的相册收录 4 段旅行，电视弹出年度高光占位卡，落地灯可开关。 | `travel2026.ts`、`houseContent2026.ts` |
+| 卧室 · 左后 | 床头手机有游戏列表和单游戏详情，已收录 4 款。 | `games2026.ts` |
+| 衣帽间 · 左前 | 衣柜弹出占位卡，换装功能待开发。 | `houseContent2026.ts` |
+| 厨房 · 右侧 | 冰箱、灶台、餐桌。前侧的转角木梯通往阁楼。 | — |
+| 阁楼 · 斜屋顶下 | 窗边座位、低书柜与旧箱。 | — |
+
+### 按任务找代码
+
+| 工作内容 | 主要目录或文件 | 修改示例 |
+|---|---|---|
+| 房屋建筑 | `src/models/house/` | `CabinShell.tsx` 负责外壳，`houseLayout.ts` 定义尺寸、房间位置和隔墙通口，`House.tsx` 组装外壳与五个房间。 |
+| 房间与家具 | `src/models/rooms/<房间名>/` | 卧室、书房等五个房间各有目录。重做电脑外形时，保留包在模型外的 `<InteractiveObject id="computer">`。 |
+| 室外环境 | `src/models/exterior/` | `Exterior.tsx` 组装夜空、圣诞树、雪人和雪地。`snowTerrain.ts` 提供地形高程，`snowDetail.ts` 生成雪面颜色与法线贴图。 |
+| 光照、镜头与构图 | `src/scene/` | `Lighting.tsx` 管全局灯光，`Camera.tsx` 管穿门、俯视与漫游，`useRoofCutaway.ts` 同步剖切外壳的显示、阴影和点击检测，`World.tsx` 组装场景。共享模型色板在 `src/models/palette.ts`。 |
+| 年度记录与照片 | `src/content/`、`public/` | 例如把照片放进 `public/travel/`，再给 `travel2026.ts` 对应条目填入 `photo` 路径。 |
+| 专题面板与样式 | `src/features/<专题>/` | 每个专题的面板和 `style.css` 放在一起。修改旅行排版只需改 `features/travel/`。 |
+| 物件交互 | `src/interactions/` | `houseObjects.ts` 记录物件 ID、悬浮标签和面板去向。衣柜等通用卡片按同名 ID 读取内容。 |
+| 应用与公共界面 | `src/app/`、`src/ui/`、`src/styles/` | `App.tsx` 挂载画布和面板。入户按钮、操作提示和信息卡属于公共界面。 |
+
+并行开发时，可以把外景、建筑、各个房间、年度内容以及不同专题面板分别交给独立的 agent。物件与内容之间通过稳定 ID 对接。具体协作约定见 [AGENTS.md](AGENTS.md)。
 
 ---
 
@@ -18,7 +61,7 @@
 
 ---
 
-## 当前已完成
+## 开发阶段记录（早期傍晚原型）
 
 **第一阶段 · 温馨 3D 小屋原型**
 
@@ -92,111 +135,36 @@
 
 ---
 
-## 如何运行
+## 手动启动
+
+在项目根目录执行：
 
 ```bash
-npm install     # 首次安装依赖
-npm run dev     # 启动开发服务器（终端会打印本地地址）
+npm ci                         # 首次运行或依赖锁文件更新后执行
+npm run dev -- --host 127.0.0.1
 ```
 
-然后打开浏览器访问终端里显示的地址（默认 http://localhost:5173）。
+在浏览器里打开终端输出的 Local 地址。保留终端即可边改边看，按 Ctrl+C 停止服务。需要离线查看时，运行 `npm run build`，再用浏览器打开 `dist/cabin-preview.html`。
 
 其他命令：
 
 ```bash
-npm run build   # 类型检查 + 生产构建
+npm run build   # 类型检查、生产构建，并生成可离线打开的 dist/cabin-preview.html
 npm run preview # 预览生产构建
 npm run lint    # 代码检查（oxlint）
 ```
 
 ---
 
-## 目录简介
-
-```
-src/
-├── main.tsx                 # 入口：挂载 React 应用
-├── index.css                # 全局样式 + 主题变量
-├── app/
-│   ├── App.tsx              # 顶层：欢迎页 / 场景 / UI 覆盖层的状态切换
-│   └── SceneCanvas.tsx      # 创建 Three.js <Canvas>，不含具体场景
-├── scene/
-│   ├── World.tsx            # 组合环境 + 灯光 + 小屋 + 镜头
-│   ├── Lighting.tsx         # 全局暖色灯光
-│   ├── Camera.tsx           # 玩偶屋 OrbitControls 镜头配置
-│   └── Environment.tsx      # 房间之外的背景色
-├── rooms/
-│   ├── House.tsx            # 小屋外壳（底座 / 墙 / 矮分隔墙 / 窗户）+ 摆放 5 个房间
-│   ├── Bedroom/             # 卧室（床 / 床头柜 / 台灯 / 手机★ / 地毯）
-│   ├── LivingRoom/          # 客厅（电视★ / 落地灯★ / 沙发 / 茶几 / 旅行相册★ / 地毯）
-│   ├── Study/               # 书房（书桌 / 电脑★ / 学业手账★ / 工作证★ / 椅子 / 书架★）
-│   ├── Wardrobe/            # 衣帽间（衣柜★ / 落地镜 / 挂衣架）
-│   └── Kitchen/             # 厨房（冰箱 / 料理台 / 灶台 / 餐桌）
-├── interactions/
-│   ├── interactionContext.ts# 「哪个对象被选中」的 Context + hook
-│   ├── InteractiveObject.tsx# 可复用的交互包装（hover + 点击 + 标签）
-│   └── InteractionManager.tsx# Context Provider
-├── ui/
-│   ├── WelcomeScreen.tsx    # 欢迎页
-│   ├── LoadingScreen.tsx    # Loading 状态
-│   ├── InfoCard.tsx         # 点击后弹出的统一信息卡
-│   ├── TravelAlbumPanel.tsx # 旅行手账面板（相册打开后显示）
-│   ├── StudyJournalPanel.tsx# 学业手账面板（手账打开后显示）
-│   ├── GamesPhonePanel.tsx  # 游戏手机面板（手机打开后显示，首页 + 详情）
-│   ├── InternshipPanel.tsx  # 实习面板（工作证打开后显示）
-│   ├── DesktopPanel.tsx     # 电脑桌面面板（电脑打开后显示，含三入口）
-│   ├── EngineeringToolkitPanel.tsx # 工程工具包面板（桌面 Engineering Toolkit 入口打开）
-│   ├── ProjectsPanel.tsx    # 项目面板（桌面 Projects 入口打开）
-│   └── HUD.tsx              # 底部操作提示
-├── data/
-│   ├── profile.ts           # 站点身份
-│   ├── houseContent2026.ts  # 信息卡文案（衣柜 / 电视 / 书架；电脑已改由桌面接管）
-│   ├── travel2026.ts        # 2026 旅行数据（预留 photo 字段）
-│   ├── academic2026.ts      # 2026 学业数据（预留 image 字段）
-│   ├── internships2026.ts   # 2026 实习数据（三段实习 + 年度总结）
-│   ├── engineering2026.ts   # 2026 工程能力数据（五个能力模块）
-│   ├── projects2026.ts      # 2026 项目数据（四个项目 + 成长轨迹）
-│   └── games2026.ts         # 2026 游戏数据（四个真实游戏 + 记忆数据）
-├── utils/
-│   └── palette.ts           # 全站暖色主题色板
-└── styles/
-    └── ui.css               # 覆盖层 UI 样式
-```
-
-> 带 ★ 的是可交互对象。家具没有过度组件化 —— 简单的几何体直接写在对应房间文件里，只有需要复用的交互逻辑才抽成 `InteractiveObject`。
-
----
-
 ## 页面运行链路
 
-```
-main.tsx
-  └─ App.tsx                 （决定显示欢迎页还是场景）
-       ├─ WelcomeScreen      （点 Enter → 进入场景）
-       └─ SceneCanvas        （<Canvas> 容器）
-            └─ World         （组合一切）
-                 ├─ Environment / Lighting / CameraRig
-                 └─ House    （小屋外壳 + 5 个房间）
-                      └─ 各房间 → InteractiveObject → 点击 → InfoCard
-```
+`App` 挂载一个 `SceneCanvas`。`World` 在同一坐标系中放置外景、灯光、房子和漫游镜头。`House` 同时挂载实体建筑、首层五个房间、楼梯与阁楼。进出门动画移动同一台相机并转动门扇，室内物件在整个过程中保留原位置与交互状态。
+
+点击行为由 `InteractiveObject` 分发。衣柜、电视和书架走默认行为，按物件 ID 取文案并显示 `InfoCard`。相册、手账、工作证、手机、电脑调用 `openPanel` 切换专用面板。落地灯直接切换组件内的灯光状态。电脑仍在 `houseContent2026.ts` 留有早期文案，当前可见的桌面入口由 `DesktopPanel.tsx` 控制。
 
 ---
 
-## 五个房间的布局
-
-小屋占地 12 × 8，从斜上方看是「三列 × 两行」，右侧一列被厨房打通：
-
-| 房间 | 位置 | 主要家具 |
-|---|---|---|
-| 卧室 | 左后 | 床、床头柜、台灯、手机★、地毯 |
-| 书房 | 中后 | 书桌、电脑★、学业手账★、工作证★、椅子、书架★ |
-| 厨房 | 右列（通高） | 冰箱、料理台、灶台、餐桌 |
-| 衣帽间 | 左前 | 衣柜★、落地镜、挂衣架 |
-| 客厅 | 中前 | 电视★、落地灯★、沙发、茶几、地毯 |
-
----
-
-## 下一阶段计划（仅建议，未开始）
+## 下一阶段计划（旧版内容与交互备选）
 
 - 为旅行相册补充真实照片：把图片放进 `public/travel/`，再在 `travel2026.ts` 对应条目填 `photo` 字段（面板会自动显示）
 - 为学业手账补充照片：课程作品 / 专利 / 保研图片放进 `public/academic/`，再在 `academic2026.ts` 对应字段填 `image`
